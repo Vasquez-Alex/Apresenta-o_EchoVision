@@ -1,0 +1,318 @@
+/* --- CONFIGURAÇÕES DO CANVAS 3D (THREE.JS) --- */
+.webgl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 0;
+}
+
+/* --- FERRAMENTAS DE DEBUG E PERFORMANCE --- */
+.debug-pane {
+  position: fixed;
+  right: 1rem;
+  top: 4rem;
+  z-index: 2000;
+}
+
+.fps-stats {
+  position: fixed !important;
+  left: max(1.5rem, env(safe-area-inset-left)) !important;
+  top: max(3.5rem, env(safe-area-inset-top)) !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 2000 !important;
+  pointer-events: none;
+}
+
+@media (max-width: 53em) {
+  .debug-pane {
+    top: auto;
+    right: max(1.2rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* --- VISUALIZADOR DE VELOCIDADE DE SCROLL --- */
+.velocity-visualizer {
+  position: fixed;
+  left: max(1.52rem, env(safe-area-inset-left));
+  bottom: max(4.75rem, env(safe-area-inset-bottom));
+  z-index: 2000;
+  width: 220px;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(4, 10, 18, 0.8);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-family: var(--ui-font);
+  text-transform: uppercase;
+  letter-spacing: var(--ui-tracking);
+  pointer-events: none;
+}
+
+.velocity-visualizer__label,
+.velocity-visualizer__value {
+  margin: 0;
+  font-size: 10px;
+}
+
+.velocity-visualizer__value {
+  margin-top: 0.25rem;
+}
+
+.velocity-visualizer__track {
+  position: relative;
+  margin-top: 0.5rem;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.velocity-visualizer__fill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  background: #7fffd4;
+}
+
+/* ==========================================================================
+   --- ELEMENTOS DE INTERFACE SOBREPOSTA (LABELS DOS INTEGRANTES) ---
+   ========================================================================== */
+
+.plane-label-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+  color: rgba(244, 244, 244, 0.92);
+}
+
+/* --- BLOCO ESQUERDO: NOME MANTIDO ONDE ESTÁ --- */
+.plane-label-overlay__left {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 5rem); /* Diminuído para colar mais na borda esquerda da tela */
+  top: 45%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.plane-label-overlay__index {
+  margin: 0;
+  font-size: clamp(10px, 0.8vw, 14px);
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.plane-label-overlay__chip {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.plane-label-overlay__right {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 5rem); /* Ajustado para dar o respiro perfeito na borda direita */
+  top: 45%;
+  transform: translateY(-50%);
+}
+
+/* --- O CARD ESTILIZADO EM EFEITO VIDRO (GLASSMORPHISM) --- */
+.plane-label-card {
+  width: min(35vw, 420px);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  pointer-events: auto; /* Permite clicar no botão do GitHub */
+  opacity: 1;
+  color: inherit;
+  font-family: var(--ui-font);
+  text-transform: uppercase;
+  letter-spacing: var(--ui-tracking);
+  line-height: 1.5;
+
+  /* Estilização da caixinha de vidro */
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Correção para quebrar Nome e Sobrenome exatamente como você quer */
+.plane-label-card__word {
+  margin: 0;
+  font-size: clamp(28px, 3.5vw, 54px);
+  font-weight: 800;
+  white-space: pre-line; /* MÁGICA AQUI: Respeita quebras de linha e espaços do JS */
+  max-width: 280px;      /* Limita a largura para forçar o sobrenome a descer */
+  line-height: 1.1;
+}
+
+.plane-label-card__specs {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.plane-label-card__row {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.plane-label-card__row dt,
+.plane-label-card__row dd {
+  margin: 0;
+}
+
+.plane-label-card__row dt {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.75;
+  color: #121212;
+}
+
+.plane-label-card__value {
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 600;
+  color: #121212;
+}
+
+/* Customização do Link do GitHub no estilo Botão */
+.plane-label-card__value a {
+  display: inline-block;
+  background: #121212;
+  color: #ffffff !important;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 11px;
+  transition: all 200ms ease;
+}
+
+.plane-label-card__value a:hover {
+  background: #3c72c6;
+  transform: translateY(-1px);
+}
+
+/* Modificação dinâmica automática se o body pedir temas contrastantes */
+body.frame-text-dark .plane-label-card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   --- RESPONSIVIDADE DO CARD CENTRAL (EFEITO VIDRO COMPACTO NO MOBILE) ---
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Reposiciona os containers das caixas para não esmagarem o rodapé */
+  .plane-label-overlay {
+    inset: auto 0 max(3.5rem, env(safe-area-inset-bottom)) 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.4rem !important;
+    padding: 0 1rem !important;
+    height: auto !important;
+  }
+
+  /* Bloco do número e bolinha colorida */
+  .plane-label-overlay__left {
+    position: static !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    margin-bottom: -0.2rem !important;
+  }
+
+  /* Bloco da caixa de especificações inferior */
+  .plane-label-overlay__right {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  /* FORÇA A CAIXA DE VIDRO A MURCHAR (LARGURA E ALTURA CONTROLADAS) */
+  .plane-label-card {
+    width: 88% !important;
+    max-width: 320px !important; /* Limita a largura lateral no celular */
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0.6rem 1rem !important; /* Retira o excesso de estofamento interno */
+    border-radius: 10px !important;
+    gap: 0.4rem !important;
+  }
+
+  /* Reduz e controla o tamanho do Nome (Ex: ARTHUR FONSECA) */
+  .plane-label-card__word {
+    font-size: 1.25rem !important; /* Diminui a letra gigante */
+    max-width: 100% !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  /* Diminui o espaçamento das linhas de Cargo e Atuação */
+  .plane-label-card__specs {
+    margin: 0.3rem 0 0 0 !important;
+    gap: 0.3rem !important;
+  }
+
+  .plane-label-card__row {
+    grid-template-columns: 4rem 1fr !important; /* Encolhe a coluna do rótulo */
+    gap: 0.4rem !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Textos de Cargo, Atuação e Valores internos */
+  .plane-label-card__row dt {
+    font-size: 9px !important;
+  }
+
+  .plane-label-card__value {
+    font-size: 11px !important;
+  }
+
+  /* Ajusta o tamanho dos botões de LinkedIn e GitHub */
+  .plane-label-card__value a {
+    padding: 0.2rem 0.5rem !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Seletor focado no último slide ou aplicando transparência geral no mobile */
+@media (max-width: 768px) {
+  /* Deixa o fundo do vidro quase totalmente invisível (15% de cor apenas) */
+  .plane-label-card {
+    background: rgba(0, 0, 0, 0.15) !important; /* Fundo escuro ultra suave para contrastar com as roupas */
+    backdrop-filter: blur(2px) !important; /* Diminui o desfoque para revelar seu rosto atrás */
+    -webkit-backdrop-filter: blur(2px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* Garante que o texto fique branco e ganhe uma sombra para destacar da foto */
+  .plane-label-card__word,
+  .plane-label-card__row dt,
+  .plane-label-card__value {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8) !important; /* Cria um contorno invisível nas letras */
+  }
+}

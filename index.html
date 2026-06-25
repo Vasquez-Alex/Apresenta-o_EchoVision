@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-br" class="no-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quem Somos | EchoVision</title>
+  <meta
+        name="description"
+        content="Conheça a equipe de desenvolvedores Proanos por trás do EchoVision, um hub focado em acessibilidade digital." />
+  <meta
+        name="keywords"
+        content="three.js, webgl, acessibilidade, a11y, echovision, proanos, sobre nos" />
+  <meta name="author" content="EchoVision Equipe" />
+  <link rel="icon" type="image/svg+xml" href="https://tympanus.net/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="https://tympanus.net/favicon/favicon.ico" />
+  <script>
+    document.documentElement.className = 'js'
+  </script>
+  <style>
+    .frame {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      pointer-events: none;
+    }
+
+    .frame__title, .frame__back, .frame__archive, .frame__tags, .frame__credit {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      font-size: 1.1rem;
+      transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.2s ease, color 0.2s ease;
+      will-change: transform;
+    }
+
+    .frame__title a, .frame__tags a, .frame__credit p, .frame__back, .frame__archive {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .frame__title, .frame__back, .frame__archive {
+      width: max-content;
+    }
+
+    .frame__tags {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .frame__credit {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      text-align: right;
+    }
+
+    .frame__credit p {
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .frame__title:hover, .frame__back:hover, .frame__archive:hover, .frame__tags:hover, .frame__credit:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    body {
+      margin: 0;
+      background-color: #0a0a0c;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, rgba(0, 0, 0, 0.2) 80%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; 
+      z-index: 9999; 
+    }
+
+    .webgl, .content {
+      background: transparent !important;
+    }
+
+    /* ==========================================================================
+       INSTRUÇÃO EQUIPE: Reset Mobile Seguro (Isolado apenas nos elementos de texto)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      /* 1. COMPACTAÇÃO DOS BOTÕES SUPERIORES */
+      .frame {
+        position: fixed !important;
+        top: 0.5rem !important;
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 0.3rem !important;
+        z-index: 999 !important;
+        height: auto !important;
+      }
+
+      .frame__title, .frame__back, .frame__archive, .frame__tags, .frame__credit {
+        padding: 0.4rem 0.6rem !important;
+        font-size: 0.7rem !important;
+        border-radius: 6px !important;
+        height: auto !important;
+      }
+
+      .frame__title, .frame__back, .frame__archive {
+        width: auto !important;
+      }
+
+      /* 2. RECONSTRUÇÃO DA INTERFACE CENTRAL (Sem tocar na estrutura global) */
+      /* Alvo específico: Reduz as fontes de todas as tags de texto dentro do conteúdo */
+      .content h1, .content h2, .content h3, .content p, .content span, .content td,
+      .content [class*="title"], .content [class*="name"], .content [class*="text"], .content [class*="label"] {
+        font-size: 0.8rem !important;
+        line-height: 1.2 !important;
+        margin: 0.2rem 0 !important;
+      }
+
+      /* Título do nome ligeiramente destacado, mas controlado */
+      .content h2, [class*="title"], [class*="name"] {
+        font-size: 1.1rem !important;
+      }
+
+      /* Força as caixas de vidro centrais a não terem altura interna sobrando */
+      .content div {
+        height: auto !important;
+        min-height: 0 !important;
+        padding-top: 0.6rem !important;
+        padding-bottom: 0.6rem !important;
+      }
+
+      /* Encolhe os botões de links sociais */
+      .content a, .content button {
+        padding: 0.3rem 0.6rem !important;
+        font-size: 0.7rem !important;
+        height: auto !important;
+      }
+
+      /* 3. LIMPEZA TOTAL DO RODAPÉ */
+      .frame__tags {
+        position: fixed !important;
+        bottom: 0.4rem !important;
+        left: 0.4rem !important;
+        right: auto !important;
+        gap: 0.2rem !important;
+        z-index: 999 !important;
+      }
+
+      .frame__credit {
+        position: fixed !important;
+        bottom: 0.4rem !important;
+        right: 0.4rem !important;
+        left: auto !important;
+        max-width: 50% !important;
+        z-index: 999 !important;
+      }
+
+      .frame__credit p {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="demo-1">
+  <main>
+    <header class="frame">
+      <h1 class="frame__title">
+        EchoVision — 
+        <a href="#" target="_blank">Nossa Equipe</a>
+      </h1>
+      <a class="frame__back" href="/">Voltar ao Hub</a>
+      <a class="frame__archive" href="#">Projetos</a>
+      <nav class="frame__tags">
+        <a href="#">#Acessibilidade</a>
+        <a href="#">#A11y</a>
+        <a href="#">#JavaWeb</a>
+        <a href="#">#PROA</a>
+      </nav>
+      <nav class="frame__credit">
+        <p>Desenvolvido com carinho pelos Proanos</p>
+        <p>Use o scroll para navegar pelos membros</p>
+      </nav>
+    </header>
+    <div class="content">
+      <canvas class="webgl"></canvas>
+    </div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
